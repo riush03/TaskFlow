@@ -1,0 +1,21 @@
+{
+  "name": "@taskflow/contracts",
+  "version": "0.1.0",
+  "description": "taskflow Layla CHIPs smart contracts",
+  "main": "index.js",
+  "scripts": {
+    "build": "cashc TaskFlowEnhanced.cash -o TaskFlowEnhanced.json",
+    "test": "mocha",
+    "check": "cashc --check FlowGuardEnhanced.cash"
+  },
+  "devDependencies": {
+    "cashc": "0.13.0-next.1",
+    "cashscript": "0.13.0-next.1",
+    "mocha": "^10.0.0",
+    "chai": "^4.3.0"
+  },
+  "dependencies": {
+    "cashscript": "0.13.0-next.1"
+  }
+}
+

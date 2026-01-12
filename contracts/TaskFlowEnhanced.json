@@ -1,0 +1,273 @@
+{
+  "contractName": "FlowGuardEnhanced",
+  "constructorInputs": [
+    {
+      "name": "signer1",
+      "type": "pubkey"
+    },
+    {
+      "name": "signer2",
+      "type": "pubkey"
+    },
+    {
+      "name": "signer3",
+      "type": "pubkey"
+    },
+    {
+      "name": "approvalThreshold",
+      "type": "int"
+    },
+    {
+      "name": "state",
+      "type": "int"
+    },
+    {
+      "name": "cycleDuration",
+      "type": "int"
+    },
+    {
+      "name": "vaultStartTime",
+      "type": "int"
+    },
+    {
+      "name": "spendingCap",
+      "type": "int"
+    }
+  ],
+  "abi": [
+    {
+      "name": "unlock",
+      "inputs": [
+        {
+          "name": "cycleNumber",
+          "type": "int"
+        },
+        {
+          "name": "newStateCandidate",
+          "type": "int"
+        },
+        {
+          "name": "pk",
+          "type": "pubkey"
+        },
+        {
+          "name": "s",
+          "type": "sig"
+        }
+      ]
+    },
+    {
+      "name": "createProposal",
+      "inputs": [
+        {
+          "name": "recipient",
+          "type": "bytes20"
+        },
+        {
+          "name": "amount",
+          "type": "int"
+        },
+        {
+          "name": "proposalId",
+          "type": "int"
+        },
+        {
+          "name": "newStateCandidate",
+          "type": "int"
+        },
+        {
+          "name": "pk",
+          "type": "pubkey"
+        },
+        {
+          "name": "s",
+          "type": "sig"
+        }
+      ]
+    },
+    {
+      "name": "approveProposal",
+      "inputs": [
+        {
+          "name": "proposalId",
+          "type": "int"
+        },
+        {
+          "name": "newStateCandidate",
+          "type": "int"
+        },
+        {
+          "name": "pk",
+          "type": "pubkey"
+        },
+        {
+          "name": "s",
+          "type": "sig"
+        }
+      ]
+    },
+    {
+      "name": "executePayout",
+      "inputs": [
+        {
+          "name": "recipient",
+          "type": "bytes20"
+        },
+        {
+          "name": "amount",
+          "type": "int"
+        },
+        {
+          "name": "proposalId",
+          "type": "int"
+        },
+        {
+          "name": "newStateCandidate",
+          "type": "int"
+        },
+        {
+          "name": "pk1",
+          "type": "pubkey"
+        },
+        {
+          "name": "s1",
+          "type": "sig"
+        },
+        {
+          "name": "pk2",
+          "type": "pubkey"
+        },
+        {
+          "name": "s2",
+          "type": "sig"
+        },
+        {
+          "name": "pk3",
+          "type": "pubkey"
+        },
+        {
+          "name": "s3",
+          "type": "sig"
+        }
+      ]
+    }
+  ],
+  "bytecode": "OP_8 OP_PICK OP_0 OP_NUMEQUAL OP_IF OP_12 OP_ROLL OP_12 OP_PICK OP_CHECKSIGVERIFY OP_0 OP_0 OP_BEGIN OP_2 OP_PICK OP_OVER OP_1 OP_NUMEQUAL OP_IF OP_4 OP_PICK OP_NIP OP_ENDIF OP_OVER OP_2 OP_NUMEQUAL OP_IF OP_5 OP_PICK OP_NIP OP_ENDIF OP_14 OP_PICK OP_OVER OP_EQUAL OP_IF OP_1 OP_3 OP_ROLL OP_DROP OP_SWAP OP_TOALTSTACK OP_SWAP OP_FROMALTSTACK OP_ENDIF OP_OVER OP_1ADD OP_ROT OP_DROP OP_NIP OP_DUP OP_3 OP_GREATERTHANOREQUAL OP_UNTIL OP_SWAP OP_VERIFY OP_6 OP_ROLL OP_0 OP_GREATERTHAN OP_7 OP_ROLL OP_0 OP_GREATERTHAN OP_BOOLAND OP_VERIFY OP_8 OP_PICK OP_0 OP_GREATERTHANOREQUAL OP_9 OP_PICK OP_16 OP_LESSTHAN OP_BOOLAND OP_VERIFY OP_1 OP_9 OP_PICK OP_0 OP_GREATERTHAN OP_IF OP_0 OP_BEGIN OP_OVER OP_2 OP_MUL OP_ROT OP_DROP OP_SWAP OP_DUP OP_1ADD OP_NIP OP_DUP OP_11 OP_PICK OP_GREATERTHANOREQUAL OP_UNTIL OP_DROP OP_ENDIF OP_6 OP_PICK OP_10 OP_PICK OP_0 OP_GREATERTHAN OP_IF OP_0 OP_BEGIN OP_OVER OP_2 OP_DIV OP_ROT OP_DROP OP_SWAP OP_DUP OP_1ADD OP_NIP OP_DUP OP_12 OP_PICK OP_GREATERTHANOREQUAL OP_UNTIL OP_DROP OP_ENDIF OP_2 OP_MOD OP_0 OP_NUMEQUALVERIFY OP_10 OP_ROLL OP_7 OP_ROLL OP_ROT OP_ADD OP_NUMEQUALVERIFY OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_DROP OP_1 OP_ELSE OP_8 OP_PICK OP_1 OP_NUMEQUAL OP_IF OP_14 OP_ROLL OP_14 OP_PICK OP_CHECKSIGVERIFY OP_0 OP_0 OP_BEGIN OP_2 OP_PICK OP_OVER OP_1 OP_NUMEQUAL OP_IF OP_4 OP_PICK OP_NIP OP_ENDIF OP_OVER OP_2 OP_NUMEQUAL OP_IF OP_5 OP_PICK OP_NIP OP_ENDIF OP_16 OP_PICK OP_OVER OP_EQUAL OP_IF OP_1 OP_3 OP_ROLL OP_DROP OP_SWAP OP_TOALTSTACK OP_SWAP OP_FROMALTSTACK OP_ENDIF OP_OVER OP_1ADD OP_ROT OP_DROP OP_NIP OP_DUP OP_3 OP_GREATERTHANOREQUAL OP_UNTIL OP_SWAP OP_VERIFY OP_12 OP_PICK OP_0 OP_GREATERTHANOREQUAL OP_13 OP_PICK OP_16 OP_LESSTHAN OP_BOOLAND OP_VERIFY OP_10 OP_ROLL OP_0 14 OP_NUM2BIN OP_EQUAL OP_NOT OP_VERIFY OP_10 OP_PICK OP_0 OP_GREATERTHAN OP_VERIFY OP_8 OP_PICK OP_0 OP_GREATERTHAN OP_IF OP_10 OP_PICK OP_9 OP_PICK OP_LESSTHANOREQUAL OP_VERIFY OP_ENDIF 20 OP_12 OP_ROLL OP_2 OP_MUL OP_ADD OP_1 OP_OVER OP_0 OP_GREATERTHAN OP_IF OP_0 OP_BEGIN OP_OVER OP_2 OP_MUL OP_ROT OP_DROP OP_SWAP OP_DUP OP_1ADD OP_NIP OP_DUP OP_3 OP_PICK OP_GREATERTHANOREQUAL OP_UNTIL OP_DROP OP_ENDIF OP_7 OP_PICK OP_2 OP_PICK OP_0 OP_GREATERTHAN OP_IF OP_0 OP_BEGIN OP_OVER OP_2 OP_DIV OP_ROT OP_DROP OP_SWAP OP_DUP OP_1ADD OP_NIP OP_DUP OP_4 OP_PICK OP_GREATERTHANOREQUAL OP_UNTIL OP_DROP OP_ENDIF OP_4 OP_MOD OP_0 OP_NUMEQUALVERIFY OP_13 OP_ROLL OP_8 OP_ROLL OP_ROT OP_ADD OP_NUMEQUALVERIFY OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_1 OP_ELSE OP_8 OP_PICK OP_2 OP_NUMEQUAL OP_IF OP_12 OP_ROLL OP_12 OP_PICK OP_CHECKSIGVERIFY OP_0 OP_0 OP_BEGIN OP_2 OP_PICK OP_OVER OP_1 OP_NUMEQUAL OP_IF OP_4 OP_PICK OP_NIP OP_ENDIF OP_OVER OP_2 OP_NUMEQUAL OP_IF OP_5 OP_PICK OP_NIP OP_ENDIF OP_14 OP_PICK OP_OVER OP_EQUAL OP_IF OP_1 OP_3 OP_ROLL OP_DROP OP_SWAP OP_TOALTSTACK OP_SWAP OP_FROMALTSTACK OP_ENDIF OP_OVER OP_1ADD OP_ROT OP_DROP OP_NIP OP_DUP OP_3 OP_GREATERTHANOREQUAL OP_UNTIL OP_SWAP OP_VERIFY OP_10 OP_PICK OP_0 OP_GREATERTHANOREQUAL OP_11 OP_PICK OP_16 OP_LESSTHAN OP_BOOLAND OP_VERIFY 20 OP_11 OP_ROLL OP_2 OP_MUL OP_ADD OP_1 OP_OVER OP_0 OP_GREATERTHAN OP_IF OP_0 OP_BEGIN OP_OVER OP_2 OP_MUL OP_ROT OP_DROP OP_SWAP OP_DUP OP_1ADD OP_NIP OP_DUP OP_3 OP_PICK OP_GREATERTHANOREQUAL OP_UNTIL OP_DROP OP_ENDIF OP_7 OP_PICK OP_2 OP_PICK OP_0 OP_GREATERTHAN OP_IF OP_0 OP_BEGIN OP_OVER OP_2 OP_DIV OP_ROT OP_DROP OP_SWAP OP_DUP OP_1ADD OP_NIP OP_DUP OP_4 OP_PICK OP_GREATERTHANOREQUAL OP_UNTIL OP_DROP OP_ENDIF OP_4 OP_MOD OP_1 OP_NUMEQUALVERIFY OP_12 OP_ROLL OP_8 OP_ROLL OP_ROT OP_ADD OP_NUMEQUALVERIFY OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_DROP OP_1 OP_ELSE OP_8 OP_ROLL OP_3 OP_NUMEQUALVERIFY OP_0 OP_0 OP_BEGIN OP_14 OP_PICK OP_16 OP_PICK OP_2 OP_PICK OP_1 OP_NUMEQUAL OP_IF 12 OP_PICK OP_ROT OP_DROP OP_SWAP 13 OP_PICK OP_NIP OP_ENDIF OP_2 OP_PICK OP_2 OP_NUMEQUAL OP_IF 14 OP_PICK OP_ROT OP_DROP OP_SWAP 15 OP_PICK OP_NIP OP_ENDIF OP_2DUP OP_SWAP OP_CHECKSIG OP_DUP OP_IF OP_0 OP_0 OP_BEGIN OP_7 OP_PICK OP_OVER OP_1 OP_NUMEQUAL OP_IF OP_9 OP_PICK OP_NIP OP_ENDIF OP_OVER OP_2 OP_NUMEQUAL OP_IF OP_10 OP_PICK OP_NIP OP_ENDIF OP_5 OP_PICK OP_OVER OP_EQUAL OP_IF OP_1 OP_3 OP_ROLL OP_DROP OP_SWAP OP_TOALTSTACK OP_SWAP OP_FROMALTSTACK OP_ENDIF OP_OVER OP_1ADD OP_ROT OP_DROP OP_NIP OP_DUP OP_3 OP_GREATERTHANOREQUAL OP_UNTIL OP_OVER OP_IF OP_6 OP_PICK OP_1ADD OP_7 OP_ROLL OP_DROP OP_SWAP OP_TOALTSTACK OP_SWAP OP_TOALTSTACK OP_SWAP OP_TOALTSTACK OP_SWAP OP_TOALTSTACK OP_SWAP OP_TOALTSTACK OP_SWAP OP_FROMALTSTACK OP_FROMALTSTACK OP_FROMALTSTACK OP_FROMALTSTACK OP_FROMALTSTACK OP_ENDIF OP_2DROP OP_ENDIF OP_3 OP_PICK OP_1ADD OP_4 OP_ROLL OP_DROP OP_SWAP OP_TOALTSTACK OP_SWAP OP_TOALTSTACK OP_SWAP OP_FROMALTSTACK OP_FROMALTSTACK OP_2DROP OP_DROP OP_DUP OP_3 OP_GREATERTHANOREQUAL OP_UNTIL OP_SWAP OP_5 OP_ROLL OP_GREATERTHANOREQUAL OP_VERIFY OP_10 OP_PICK OP_0 OP_GREATERTHANOREQUAL OP_11 OP_PICK OP_16 OP_LESSTHAN OP_BOOLAND OP_VERIFY OP_8 OP_ROLL OP_0 14 OP_NUM2BIN OP_EQUAL OP_NOT OP_VERIFY OP_8 OP_PICK OP_0 OP_GREATERTHAN OP_VERIFY OP_7 OP_PICK OP_0 OP_GREATERTHAN OP_IF OP_8 OP_PICK OP_8 OP_PICK OP_LESSTHANOREQUAL OP_VERIFY OP_ENDIF 20 OP_10 OP_ROLL OP_2 OP_MUL OP_ADD OP_1 OP_OVER OP_0 OP_GREATERTHAN OP_IF OP_0 OP_BEGIN OP_OVER OP_2 OP_MUL OP_ROT OP_DROP OP_SWAP OP_DUP OP_1ADD OP_NIP OP_DUP OP_3 OP_PICK OP_GREATERTHANOREQUAL OP_UNTIL OP_DROP OP_ENDIF OP_6 OP_PICK OP_2 OP_PICK OP_0 OP_GREATERTHAN OP_IF OP_0 OP_BEGIN OP_OVER OP_2 OP_DIV OP_ROT OP_DROP OP_SWAP OP_DUP OP_1ADD OP_NIP OP_DUP OP_4 OP_PICK OP_GREATERTHANOREQUAL OP_UNTIL OP_DROP OP_ENDIF OP_4 OP_MOD OP_2 OP_NUMEQUALVERIFY OP_11 OP_ROLL OP_7 OP_ROLL OP_ROT OP_ADD OP_NUMEQUALVERIFY OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_2DROP OP_DROP OP_1 OP_ENDIF OP_ENDIF OP_ENDIF",
+  "source": "// Enforces Layla CHIP patterns (Loops, Bitwise, Functions)\r\n\r\npragma cashscript ^0.13.0;\r\n\r\ncontract FlowGuardEnhanced(\r\n    pubkey signer1,\r\n    pubkey signer2,\r\n    pubkey signer3,\r\n    int approvalThreshold,\r\n    int state,\r\n    int cycleDuration,\r\n    int vaultStartTime,\r\n    int spendingCap\r\n) {\r\n    function unlock(\r\n        int cycleNumber,\r\n        int newStateCandidate,\r\n        pubkey pk,\r\n        sig s\r\n    ) {\r\n        require(checkSig(s, pk));\r\n\r\n        bool authorized = false;\r\n        int idx = 0;\r\n        do {\r\n            pubkey current = signer1;\r\n            if (idx == 1) {\r\n                current = signer2;\r\n            }\r\n            if (idx == 2) {\r\n                current = signer3;\r\n            }\r\n            if (pk == current) {\r\n                authorized = true;\r\n            }\r\n            idx = idx + 1;\r\n        } while (idx < 3);\r\n        require(authorized);\r\n\r\n        require(cycleDuration > 0 && vaultStartTime > 0);\r\n        require(cycleNumber >= 0 && cycleNumber < 16);\r\n\r\n        int cycleMask = 1;\r\n        if (cycleNumber > 0) {\r\n            int powIdx = 0;\r\n            do {\r\n                cycleMask = cycleMask * 2;\r\n                powIdx = powIdx + 1;\r\n            } while (powIdx < cycleNumber);\r\n        }\r\n\r\n        int shiftedState = state;\r\n        if (cycleNumber > 0) {\r\n            int shiftIdx = 0;\r\n            do {\r\n                shiftedState = shiftedState / 2;\r\n                shiftIdx = shiftIdx + 1;\r\n            } while (shiftIdx < cycleNumber);\r\n        }\r\n        int cycleBit = shiftedState % 2;\r\n        require(cycleBit == 0);\r\n\r\n        require(newStateCandidate == state + cycleMask);\r\n    }\r\n\r\n    function createProposal(\r\n        bytes20 recipient,\r\n        int amount,\r\n        int proposalId,\r\n        int newStateCandidate,\r\n        pubkey pk,\r\n        sig s\r\n    ) {\r\n        require(checkSig(s, pk));\r\n\r\n        bool authorized = false;\r\n        int idx = 0;\r\n        do {\r\n            pubkey current = signer1;\r\n            if (idx == 1) {\r\n                current = signer2;\r\n            }\r\n            if (idx == 2) {\r\n                current = signer3;\r\n            }\r\n            if (pk == current) {\r\n                authorized = true;\r\n            }\r\n            idx = idx + 1;\r\n        } while (idx < 3);\r\n        require(authorized);\r\n\r\n        require(proposalId >= 0 && proposalId < 16);\r\n        require(recipient != bytes20(0));\r\n        require(amount > 0);\r\n        if (spendingCap > 0) {\r\n            require(amount <= spendingCap);\r\n        }\r\n\r\n        int shift = 32 + proposalId * 2;\r\n\r\n        int bitUnit = 1;\r\n        if (shift > 0) {\r\n            int powIdx = 0;\r\n            do {\r\n                bitUnit = bitUnit * 2;\r\n                powIdx = powIdx + 1;\r\n            } while (powIdx < shift);\r\n        }\r\n\r\n        int shiftedState = state;\r\n        if (shift > 0) {\r\n            int shiftIdx = 0;\r\n            do {\r\n                shiftedState = shiftedState / 2;\r\n                shiftIdx = shiftIdx + 1;\r\n            } while (shiftIdx < shift);\r\n        }\r\n        int currentStatus = shiftedState % 4;\r\n        require(currentStatus == 0);\r\n\r\n        require(newStateCandidate == state + bitUnit);\r\n    }\r\n\r\n    function approveProposal(\r\n        int proposalId,\r\n        int newStateCandidate,\r\n        pubkey pk,\r\n        sig s\r\n    ) {\r\n        require(checkSig(s, pk));\r\n\r\n        bool authorized = false;\r\n        int idx = 0;\r\n        do {\r\n            pubkey current = signer1;\r\n            if (idx == 1) {\r\n                current = signer2;\r\n            }\r\n            if (idx == 2) {\r\n                current = signer3;\r\n            }\r\n            if (pk == current) {\r\n                authorized = true;\r\n            }\r\n            idx = idx + 1;\r\n        } while (idx < 3);\r\n        require(authorized);\r\n\r\n        require(proposalId >= 0 && proposalId < 16);\r\n\r\n        int shift = 32 + proposalId * 2;\r\n\r\n        int bitUnit = 1;\r\n        if (shift > 0) {\r\n            int powIdx = 0;\r\n            do {\r\n                bitUnit = bitUnit * 2;\r\n                powIdx = powIdx + 1;\r\n            } while (powIdx < shift);\r\n        }\r\n\r\n        int shiftedState = state;\r\n        if (shift > 0) {\r\n            int shiftIdx = 0;\r\n            do {\r\n                shiftedState = shiftedState / 2;\r\n                shiftIdx = shiftIdx + 1;\r\n            } while (shiftIdx < shift);\r\n        }\r\n        int currentStatus = shiftedState % 4;\r\n        require(currentStatus == 1);\r\n\r\n        require(newStateCandidate == state + bitUnit);\r\n    }\r\n\r\n    function executePayout(\r\n        bytes20 recipient,\r\n        int amount,\r\n        int proposalId,\r\n        int newStateCandidate,\r\n        pubkey pk1,\r\n        sig s1,\r\n        pubkey pk2,\r\n        sig s2,\r\n        pubkey pk3,\r\n        sig s3\r\n    ) {\r\n        int valid = 0;\r\n        int idx = 0;\r\n        do {\r\n            pubkey currentPk = pk1;\r\n            sig currentSig = s1;\r\n            if (idx == 1) {\r\n                currentPk = pk2;\r\n                currentSig = s2;\r\n            }\r\n            if (idx == 2) {\r\n                currentPk = pk3;\r\n                currentSig = s3;\r\n            }\r\n\r\n            bool signatureMatches = checkSig(currentSig, currentPk);\r\n            if (signatureMatches) {\r\n                bool authorized = false;\r\n                int innerIdx = 0;\r\n                do {\r\n                    pubkey signerCandidate = signer1;\r\n                    if (innerIdx == 1) {\r\n                        signerCandidate = signer2;\r\n                    }\r\n                    if (innerIdx == 2) {\r\n                        signerCandidate = signer3;\r\n                    }\r\n                    if (currentPk == signerCandidate) {\r\n                        authorized = true;\r\n                    }\r\n                    innerIdx = innerIdx + 1;\r\n                } while (innerIdx < 3);\r\n\r\n                if (authorized) {\r\n                    valid = valid + 1;\r\n                }\r\n            }\r\n\r\n            idx = idx + 1;\r\n        } while (idx < 3);\r\n        require(valid >= approvalThreshold);\r\n\r\n        require(proposalId >= 0 && proposalId < 16);\r\n        require(recipient != bytes20(0));\r\n        require(amount > 0);\r\n        if (spendingCap > 0) {\r\n            require(amount <= spendingCap);\r\n        }\r\n\r\n        int shift = 32 + proposalId * 2;\r\n\r\n        int bitUnit = 1;\r\n        if (shift > 0) {\r\n            int powIdx = 0;\r\n            do {\r\n                bitUnit = bitUnit * 2;\r\n                powIdx = powIdx + 1;\r\n            } while (powIdx < shift);\r\n        }\r\n\r\n        int shiftedState = state;\r\n        if (shift > 0) {\r\n            int shiftIdx = 0;\r\n            do {\r\n                shiftedState = shiftedState / 2;\r\n                shiftIdx = shiftIdx + 1;\r\n            } while (shiftIdx < shift);\r\n        }\r\n        int currentStatus = shiftedState % 4;\r\n        require(currentStatus == 2);\r\n\r\n        require(newStateCandidate == state + bitUnit);\r\n    }\r\n}\r\n",
+  "debug": {
+    "bytecode": "5879009c635c7a5c79ad000065527978519c635479776878529c63557977685e7978876351537a757c6b7c6c68788b7b75777653a2667c69567a00a0577a00a09a69587900a25979609f9a6951597900a06300657852957b757c768b77765b79a266756856795a7900a06300657852967b757c768b77765c79a26675685297009d5a7a577a7b939d6d6d6d6d7551675879519c635e7a5e79ad000065527978519c635479776878529c6355797768607978876351537a757c6b7c6c68788b7b75777653a2667c695c7900a25d79609f9a695a7a000114808791695a7900a069587900a0635a795979a1696801205c7a529593517800a06300657852957b757c768b77765379a26675685779527900a06300657852967b757c768b77765479a26675685497009d5d7a587a7b939d6d6d6d6d6d6d51675879529c635c7a5c79ad000065527978519c635479776878529c63557977685e7978876351537a757c6b7c6c68788b7b75777653a2667c695a7900a25b79609f9a6901205b7a529593517800a06300657852957b757c768b77765379a26675685779527900a06300657852967b757c768b77765479a26675685497519d5c7a587a7b939d6d6d6d6d6d755167587a539d0000655e7960795279519c630112797b757c01137977685279529c630114797b757c01157977686e7cac7663000065577978519c635979776878529c635a797768557978876351537a757c6b7c6c68788b7b75777653a266786356798b577a757c6b7c6b7c6b7c6b7c6b7c6c6c6c6c6c686d6853798b547a757c6b7c6b7c6c6c6d757653a2667c557aa2695a7900a25b79609f9a69587a00011480879169587900a069577900a06358795879a1696801205a7a529593517800a06300657852957b757c768b77765379a26675685679527900a06300657852967b757c768b77765479a26675685497529d5b7a577a7b939d6d6d6d6d6d6d6d7551686868",
+    "sourceMap": "15:4:64:5;;;;;21:25:21:26;;:28::30;;:8::33:1;23:26:23:31:0;24:18:24:19;25:8:37:26;26:29:26:36;;27:16:27:19;:23::24;:16:::1;:26:29:13:0;28::28:33;;:16::34:1;27:26:29:13;30:16:30:19:0;:23::24;:16:::1;:26:32:13:0;31::31:33;;:16::34:1;30:26:32:13;33:16:33:18:0;;:22::29;:16:::1;:31:35:13:0;34:29:34:33;:16::34:1;;;;;;;33:31:35:13;36:18:36:21:0;:::25:1;:12::26;;25:11:37:9;37:17::20:0;:23::24;25:8::26:1;;38:16:38::0;:8::28:1;40:16:40:29:0;;:32::33;:16:::1;:37::51:0;;:54::55;:37:::1;:16;:8::57;41:16:41:27:0;;:31::32;:16:::1;:36::47:0;;:50::52;:36:::1;:16;:8::54;43:24:43:25:0;44:12:44:23;;:26::27;:12:::1;:29:50:9:0;45:25:45:26;46:12:49:43;47:28:47:37;:40::41;:28:::1;:16::42;;;48:25:48:31:0;:::35:1;:16::36;49:21:49:27:0;:30::41;;46:12::43:1;;44:29:50:9;;52:27:52:32:0;;53:12:53:23;;:26::27;:12:::1;:29:59:9:0;54:27:54:28;55:12:58:45;56:31:56:43;:46::47;:31:::1;:16::48;;;57:27:57:35:0;:::39:1;:16::40;58:21:58:29:0;:32::43;;55:12::45:1;;53:29:59:9;;60:38:60:39:0;:23:::1;61:28:61:29:0;:8::31:1;63:16:63:33:0;;:37::42;;:45::54;:37:::1;:8::56;15:4:64:5;;;;;;;66::123::0;;;;;74:25:74:26;;:28::30;;:8::33:1;76:26:76:31:0;77:18:77:19;78:8:90:26;79:29:79:36;;80:16:80:19;:23::24;:16:::1;:26:82:13:0;81::81:33;;:16::34:1;80:26:82:13;83:16:83:19:0;:23::24;:16:::1;:26:85:13:0;84::84:33;;:16::34:1;83:26:85:13;86:16:86:18:0;;:22::29;:16:::1;:31:88:13:0;87:29:87:33;:16::34:1;;;;;;;86:31:88:13;89:18:89:21:0;:::25:1;:12::26;;78:11:90:9;90:17::20:0;:23::24;78:8::26:1;;91:16:91::0;:8::28:1;93:16:93:26:0;;:30::31;:16:::1;:35::45:0;;:48::50;:35:::1;:16;:8::52;94:16:94:25:0;;:37::38;:29::39:1;;:16;;:8::41;95:16:95:22:0;;:25::26;:16:::1;:8::28;96:12:96:23:0;;:26::27;:12:::1;:29:98:9:0;97:20:97:26;;:30::41;;:20:::1;:12::43;96:29:98:9;100:20:100:22:0;:25::35;;:38::39;:25:::1;:20;102:22:102:23:0;103:12:103:17;:20::21;:12:::1;:23:109:9:0;104:25:104:26;105:12:108:37;106:26:106:33;:36::37;:26:::1;:16::38;;;107:25:107:31:0;:::35:1;:16::36;108:21:108:27:0;:30::35;;105:12::37:1;;103:23:109:9;;111:27:111:32:0;;112:12:112:17;;:20::21;:12:::1;:23:118:9:0;113:27:113:28;114:12:117:39;115:31:115:43;:46::47;:31:::1;:16::48;;;116:27:116:35:0;:::39:1;:16::40;117:21:117:29:0;:32::37;;114:12::39:1;;112:23:118:9;;119:43:119:44:0;:28:::1;120:33:120:34:0;:8::36:1;122:16:122:33:0;;:37::42;;:45::52;:37:::1;:8::54;66:4:123:5;;;;;;;;125::175::0;;;;;131:25:131:26;;:28::30;;:8::33:1;133:26:133:31:0;134:18:134:19;135:8:147:26;136:29:136:36;;137:16:137:19;:23::24;:16:::1;:26:139:13:0;138::138:33;;:16::34:1;137:26:139:13;140:16:140:19:0;:23::24;:16:::1;:26:142:13:0;141::141:33;;:16::34:1;140:26:142:13;143:16:143:18:0;;:22::29;:16:::1;:31:145:13:0;144:29:144:33;:16::34:1;;;;;;;143:31:145:13;146:18:146:21:0;:::25:1;:12::26;;135:11:147:9;147:17::20:0;:23::24;135:8::26:1;;148:16:148::0;:8::28:1;150:16:150:26:0;;:30::31;:16:::1;:35::45:0;;:48::50;:35:::1;:16;:8::52;152:20:152:22:0;:25::35;;:38::39;:25:::1;:20;154:22:154:23:0;155:12:155:17;:20::21;:12:::1;:23:161:9:0;156:25:156:26;157:12:160:37;158:26:158:33;:36::37;:26:::1;:16::38;;;159:25:159:31:0;:::35:1;:16::36;160:21:160:27:0;:30::35;;157:12::37:1;;155:23:161:9;;163:27:163:32:0;;164:12:164:17;;:20::21;:12:::1;:23:170:9:0;165:27:165:28;166:12:169:39;167:31:167:43;:46::47;:31:::1;:16::48;;;168:27:168:35:0;:::39:1;:16::40;169:21:169:29:0;:32::37;;166:12::39:1;;164:23:170:9;;171:43:171:44:0;:28:::1;172:33:172:34:0;:8::36:1;174:16:174:33:0;;:37::42;;:45::52;:37:::1;:8::54;125:4:175:5;;;;;;;;177::260::0;;;;189:20:189:21;190:18:190:19;191:8:227:26;192:31:192:34;;193:29:193:31;;194:16:194:19;;:23::24;:16:::1;:26:197:13:0;195:28:195:31;;:16::32:1;;;196:29:196:31:0;;:16::32:1;194:26:197:13;198:16:198:19:0;;:23::24;:16:::1;:26:201:13:0;199:28:199:31;;:16::32:1;;;200:29:200:31:0;;:16::32:1;198:26:201:13;203:45:203:66:0;;:36::67:1;204:16:204:32:0;:34:224:13;205::205:39;206:31:206:32;207:16:219:39;208:45:208:52;;209:24:209:32;:36::37;:24:::1;:39:211:21:0;210:42:210:49;;:24::50:1;209:39:211:21;212:24:212:32:0;:36::37;:24:::1;:39:214:21:0;213:42:213:49;;:24::50:1;212:39:214:21;215:24:215:33:0;;:37::52;:24:::1;:54:217:21:0;216:37:216:41;:24::42:1;;;;;;;215:54:217:21;218:31:218:39:0;:::43:1;:20::44;;207:19:219:17;219:25::33:0;:36::37;207:16::39:1;;221:20:221:30:0;:32:223:17;222:28:222:33;;:::37:1;:20::38;;;;;;;;;;;;;;;;;;;221:32:223:17;204:34:224:13;;226:18:226:21:0;;:::25:1;:12::26;;;;;;;;;;191:11:227:9;;227:17::20:0;:23::24;191:8::26:1;;228:16:228:21:0;:25::42;;:16:::1;:8::44;230:16:230:26:0;;:30::31;:16:::1;:35::45:0;;:48::50;:35:::1;:16;:8::52;231:16:231:25:0;;:37::38;:29::39:1;;:16;;:8::41;232:16:232:22:0;;:25::26;:16:::1;:8::28;233:12:233:23:0;;:26::27;:12:::1;:29:235:9:0;234:20:234:26;;:30::41;;:20:::1;:12::43;233:29:235:9;237:20:237:22:0;:25::35;;:38::39;:25:::1;:20;239:22:239:23:0;240:12:240:17;:20::21;:12:::1;:23:246:9:0;241:25:241:26;242:12:245:37;243:26:243:33;:36::37;:26:::1;:16::38;;;244:25:244:31:0;:::35:1;:16::36;245:21:245:27:0;:30::35;;242:12::37:1;;240:23:246:9;;248:27:248:32:0;;249:12:249:17;;:20::21;:12:::1;:23:255:9:0;250:27:250:28;251:12:254:39;252:31:252:43;:46::47;:31:::1;:16::48;;;253:27:253:35:0;:::39:1;:16::40;254:21:254:29:0;:32::37;;251:12::39:1;;249:23:255:9;;256:43:256:44:0;:28:::1;257:33:257:34:0;:8::36:1;259:16:259:33:0;;:37::42;;:45::52;:37:::1;:8::54;177:4:260:5;;;;;;;;;5:0:261:1;;",
+    "logs": [],
+    "requires": [
+      {
+        "ip": 17,
+        "line": 21
+      },
+      {
+        "ip": 63,
+        "line": 38
+      },
+      {
+        "ip": 73,
+        "line": 40
+      },
+      {
+        "ip": 83,
+        "line": 41
+      },
+      {
+        "ip": 136,
+        "line": 61
+      },
+      {
+        "ip": 143,
+        "line": 63
+      },
+      {
+        "ip": 160,
+        "line": 74
+      },
+      {
+        "ip": 206,
+        "line": 91
+      },
+      {
+        "ip": 216,
+        "line": 93
+      },
+      {
+        "ip": 224,
+        "line": 94
+      },
+      {
+        "ip": 229,
+        "line": 95
+      },
+      {
+        "ip": 240,
+        "line": 97
+      },
+      {
+        "ip": 299,
+        "line": 120
+      },
+      {
+        "ip": 306,
+        "line": 122
+      },
+      {
+        "ip": 324,
+        "line": 131
+      },
+      {
+        "ip": 370,
+        "line": 148
+      },
+      {
+        "ip": 380,
+        "line": 150
+      },
+      {
+        "ip": 438,
+        "line": 172
+      },
+      {
+        "ip": 445,
+        "line": 174
+      },
+      {
+        "ip": 592,
+        "line": 228
+      },
+      {
+        "ip": 602,
+        "line": 230
+      },
+      {
+        "ip": 610,
+        "line": 231
+      },
+      {
+        "ip": 615,
+        "line": 232
+      },
+      {
+        "ip": 626,
+        "line": 234
+      },
+      {
+        "ip": 685,
+        "line": 257
+      },
+      {
+        "ip": 692,
+        "line": 259
+      }
+    ]
+  },
+  "compiler": {
+    "name": "cashc",
+    "version": "0.13.0-next.1"
+  },
+  "updatedAt": "2026-01-12T03:57:59.526Z"
+}
